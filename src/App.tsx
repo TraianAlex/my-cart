@@ -13,6 +13,18 @@ export default function App() {
     setCartItems((current) => [...current, item]);
   }
 
+  function removeFromCart(item: Product) {
+    setCartItems((current) => {
+      const index = current.findIndex(
+        (cartItem) => cartItem.code === item.code,
+      );
+      if (index === -1) {
+        return current;
+      }
+      return [...current.slice(0, index), ...current.slice(index + 1)];
+    });
+  }
+
   function resetCart() {
     setCartItems([]);
   }
@@ -37,7 +49,7 @@ export default function App() {
           <Route path='/' element={<Catalog addToCartHandler={addToCart} />} />
           <Route path='/shippingMethods/*' element={<ShippingMethods />} />
         </Routes>
-        <Cart items={cartItems} onReset={resetCart} />
+        <Cart items={cartItems} onReset={resetCart} onRemove={removeFromCart} />
       </div>
     </div>
   );

@@ -20,18 +20,17 @@ function buildCartItems(items: Product[]): CartItem[] {
 interface CartProps {
   items?: Product[];
   onReset: () => void;
+  onRemove: (item: Product) => void;
 }
 
-export default function Cart({ items = [], onReset }: CartProps) {
+export default function Cart({ items = [], onReset, onRemove }: CartProps) {
   const cartItems = buildCartItems(items);
 
   return (
     <div className='cart'>
       <h2>Cart</h2>
-      <CartItemList items={cartItems} />
-      {cartItems.length > 0 && (
-        <button onClick={onReset}>Reset</button>
-      )}
+      <CartItemList items={cartItems} onRemove={onRemove} />
+      {cartItems.length > 0 && <button onClick={onReset}>Reset</button>}
     </div>
   );
 }
