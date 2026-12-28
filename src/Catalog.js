@@ -1,9 +1,9 @@
-import React from 'react';
+import { Component } from 'react';
 import './Catalog.css';
 import ProductList from './ProductList';
 import Cart from './Cart';
 
-export default class Catalog extends React.Component {
+export default class Catalog extends Component {
   constructor() {
     super();
     this.state = {

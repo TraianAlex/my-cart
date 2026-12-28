@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component } from 'react';
 import CartItemList from './CartItemList';
 
 function buildCartItems(items) {
@@ -16,7 +16,7 @@ function buildCartItems(items) {
   return newCartItemList;
 }
 
-export default class Cart extends React.Component {
+export default class Cart extends Component {
   constructor(props) {
     super(props);
     this.state = { cartItems: buildCartItems(props.items || []) };

@@ -1,8 +1,8 @@
-import React from 'react';
+import { Component } from 'react';
 import './ProductList.css';
 import Product from './Product';
 
-export default class ProductList extends React.Component {
+export default class ProductList extends Component {
   render() {
     const products = this.props.items.map(product => (
       <Product

@@ -1,6 +1,6 @@
-import React from 'react';
+import { Component } from 'react';
 
-export default class Product extends React.Component {
+export default class Product extends Component {
   render() {
     return <li>
       <h3>{this.props.item.name}</h3>

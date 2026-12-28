@@ -1,8 +1,8 @@
-import React from 'react';
+import { Component } from 'react';
 import './CartItemList.css';
 import CartItem from './CartItem';
 
-export default class CartItemList extends React.Component {
+export default class CartItemList extends Component {
   render() {
     const items = this.props.items.map(item => (
       <CartItem key={item.code} item={item} />

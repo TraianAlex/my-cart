@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component } from 'react';
 import ShippingMethod from './ShippingMethod';
 import { Routes, Route, Link } from 'react-router-dom';
 
@@ -12,7 +12,7 @@ function ShippingMethodList() {
   );
 }
 
-export default class ShippingMethods extends React.Component {
+export default class ShippingMethods extends Component {
   render() {
     return (
       <Routes>
