@@ -21,6 +21,7 @@ interface CartProps {
   items?: Product[];
   shipping: ShippingMethod | null;
   onReset: () => void;
+  onAdd: (item: Product) => void;
   onRemove: (item: Product) => void;
 }
 
@@ -28,6 +29,7 @@ export default function Cart({
   items = [],
   shipping,
   onReset,
+  onAdd,
   onRemove,
 }: CartProps) {
   const cartItems = buildCartItems(items);
@@ -41,7 +43,7 @@ export default function Cart({
   return (
     <div className='cart'>
       <h2>Cart</h2>
-      <CartItemList items={cartItems} onRemove={onRemove} />
+      <CartItemList items={cartItems} onAdd={onAdd} onRemove={onRemove} />
       {cartItems.length > 0 && (
         <div className='cart-footer'>
           <div className='cart-totals'>

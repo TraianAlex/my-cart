@@ -4,14 +4,24 @@ import { CartItem as CartItemType, Product } from './types';
 
 interface CartItemListProps {
   items: CartItemType[];
+  onAdd: (item: Product) => void;
   onRemove: (item: Product) => void;
 }
 
-export default function CartItemList({ items, onRemove }: CartItemListProps) {
+export default function CartItemList({
+  items,
+  onAdd,
+  onRemove,
+}: CartItemListProps) {
   return (
     <ul>
       {items.map((item) => (
-        <CartItem key={item.code} item={item} onRemove={onRemove} />
+        <CartItem
+          key={item.code}
+          item={item}
+          onAdd={onAdd}
+          onRemove={onRemove}
+        />
       ))}
     </ul>
   );

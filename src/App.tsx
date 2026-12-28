@@ -68,6 +68,7 @@ export default function App() {
           items={cartItems}
           shipping={selectedShipping}
           onReset={resetCart}
+          onAdd={addToCart}
           onRemove={removeFromCart}
         />
       </div>
