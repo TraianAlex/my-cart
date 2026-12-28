@@ -21,7 +21,13 @@ export default function Catalog({ addToCartHandler }: CatalogProps) {
 
   return (
     <div className='catalog'>
-      <h2>Wine Catalog</h2>
+      <div className='catalog-header'>
+        <p className='catalog-kicker'>Shop</p>
+        <h2>Wine Catalog</h2>
+        <p className='catalog-subtitle'>
+          Browse the cellar and add bottles to your cart.
+        </p>
+      </div>
       <ProductList items={products} addToCartHandler={addToCartHandler} />
     </div>
   );

@@ -11,15 +11,25 @@ export default function CartItem({ item, onAdd, onRemove }: CartItemProps) {
 
   return (
     <li className='cart-item'>
-      <h3>{item.name}</h3>
-      <div className='cart-item-calc'>
-        <button onClick={() => onAdd(item)}>+</button>
-        <span>
-          {item.quantity} x {item.price}
-        </span>
-        <button onClick={() => onRemove(item)}>-</button>
+      <div className='cart-item-top'>
+        <h3>{item.name}</h3>
+        <span className='cart-item-total'>${total.toFixed(2)}</span>
       </div>
-      <p>Total: {total}</p>
+      <div className='cart-item-calc'>
+        <div className='cart-qty'>
+          <button onClick={() => onAdd(item)} aria-label={`Add one ${item.name}`}>
+            +
+          </button>
+          <span>{item.quantity}</span>
+          <button
+            onClick={() => onRemove(item)}
+            aria-label={`Remove one ${item.name}`}
+          >
+            -
+          </button>
+        </div>
+        <span className='cart-item-unit'>${item.price.toFixed(2)} each</span>
+      </div>
     </li>
   );
 }

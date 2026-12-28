@@ -39,27 +39,47 @@ export default function Cart({
   );
   const shippingPrice = shipping?.price ?? 0;
   const grandTotal = total + shippingPrice;
+  const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className='cart'>
-      <h2>Cart</h2>
-      <CartItemList items={cartItems} onAdd={onAdd} onRemove={onRemove} />
+    <aside className='cart'>
+      <div className='cart-header'>
+        <p className='cart-kicker'>Your order</p>
+        <h2>Cart</h2>
+        <p className='cart-subtitle'>
+          {itemCount === 0
+            ? 'No bottles selected yet.'
+            : `${itemCount} bottle${itemCount === 1 ? '' : 's'} selected.`}
+        </p>
+      </div>
+      {cartItems.length === 0 ? (
+        <p className='cart-empty'>Add wines from the catalog to get started.</p>
+      ) : (
+        <CartItemList items={cartItems} onAdd={onAdd} onRemove={onRemove} />
+      )}
       {cartItems.length > 0 && (
         <div className='cart-footer'>
-          <div className='cart-totals'>
-            <p className={shipping ? undefined : 'cart-total'}>
-              Total: {total}
+          {shipping && (
+            <div className='cart-totals'>
+              <p>
+                <span>Total</span>
+                <span>${total.toFixed(2)}</span>
+              </p>
+              <p>
+                <span>Shipping</span>
+                <span>${shipping.price.toFixed(2)}</span>
+              </p>
+            </div>
+          )}
+          <div className='cart-grand'>
+            <p className='cart-total'>
+              <span>Total</span>
+              <span>${(shipping ? grandTotal : total).toFixed(2)}</span>
             </p>
-            {shipping && (
-              <>
-                <p>Shipping: {shipping.price}</p>
-                <p className='cart-total'>Total: {grandTotal}</p>
-              </>
-            )}
+            <button onClick={onReset}>Reset</button>
           </div>
-          <button onClick={onReset}>Reset</button>
         </div>
       )}
-    </div>
+    </aside>
   );
 }

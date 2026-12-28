@@ -1,6 +1,146 @@
-.shipping-option {
+.shipping-page {
+  text-align: left;
+}
+
+.shipping-header {
+  margin-bottom: 24px;
+}
+
+.shipping-kicker {
+  margin: 0 0 6px;
+  color: #8f2d3a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.shipping-page h2 {
+  margin: 0;
+  color: #2b1a1d;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.shipping-subtitle {
+  margin: 8px 0 0;
+  color: #6d5a5e;
+}
+
+.shipping-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shipping-card,
+.shipping-detail {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #eadfd8;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(63, 32, 38, 0.06);
+}
+
+.shipping-card {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.shipping-card.is-selected,
+.shipping-detail.is-selected {
+  border-color: #8f2d3a;
+  box-shadow: 0 10px 24px rgba(143, 45, 58, 0.12);
+}
+
+.shipping-code {
+  display: inline-block;
   margin-bottom: 8px;
+  color: #8f2d3a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.shipping-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.shipping-card h3 a {
+  color: #2b1a1d;
+  text-decoration: none;
+}
+
+.shipping-card h3 a:hover {
+  color: #8f2d3a;
+}
+
+.shipping-card p {
+  margin: 0;
+  color: #6d5a5e;
+  line-height: 1.5;
+}
+
+.shipping-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.shipping-price,
+.shipping-detail-price {
+  color: #2b1a1d;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.shipping-detail-price {
+  margin: 8px 0 18px;
+}
+
+.shipping-card button,
+.shipping-detail button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: #8f2d3a;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shipping-card button:hover,
+.shipping-detail button:hover {
+  background: #742430;
+}
+
+.shipping-card.is-selected button,
+.shipping-detail.is-selected button {
+  background: #2b1a1d;
+}
+
+.shipping-back {
+  display: inline-block;
+  margin-top: 18px;
+  color: #8f2d3a;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shipping-back:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .shipping-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

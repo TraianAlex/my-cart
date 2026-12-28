@@ -1,9 +1,15 @@
-ul {
-    list-style: none;
-    text-align: left;
+.cart-item-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .cart-item {
-	text-align: right;
-	padding-right: 30px;
+  padding: 14px;
+  background: #fdfbf8;
+  border: 1px solid #eadfd8;
+  border-radius: 12px;
+  text-align: left;
 }

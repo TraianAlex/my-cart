@@ -14,7 +14,7 @@ export default function CartItemList({
   onRemove,
 }: CartItemListProps) {
   return (
-    <ul>
+    <ul className='cart-item-list'>
       {items.map((item) => (
         <CartItem
           key={item.code}

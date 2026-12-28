@@ -7,9 +7,12 @@ interface ProductListProps {
   addToCartHandler: (item: ProductType) => void;
 }
 
-export default function ProductList({ items, addToCartHandler }: ProductListProps) {
+export default function ProductList({
+  items,
+  addToCartHandler,
+}: ProductListProps) {
   return (
-    <ul>
+    <ul className='product-list'>
       {items.map((item) => (
         <Product
           key={item.code}

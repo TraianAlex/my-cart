@@ -1,5 +1,13 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: sans-serif;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f6f1ea;
+  color: #2b1a1d;
+}
+
+button,
+nav,
+.App-header {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
 }

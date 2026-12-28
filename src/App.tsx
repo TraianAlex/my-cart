@@ -52,18 +52,20 @@ export default function App() {
         </nav>
       </header>
       <div className='App-content'>
-        <Routes>
-          <Route path='/' element={<Catalog addToCartHandler={addToCart} />} />
-          <Route
-            path='/shippingMethods/*'
-            element={
-              <ShippingMethods
-                selectedShipping={selectedShipping}
-                onSelect={selectShipping}
-              />
-            }
-          />
-        </Routes>
+        <div className='App-main'>
+          <Routes>
+            <Route path='/' element={<Catalog addToCartHandler={addToCart} />} />
+            <Route
+              path='/shippingMethods/*'
+              element={
+                <ShippingMethods
+                  selectedShipping={selectedShipping}
+                  onSelect={selectShipping}
+                />
+              }
+            />
+          </Routes>
+        </div>
         <Cart
           items={cartItems}
           shipping={selectedShipping}

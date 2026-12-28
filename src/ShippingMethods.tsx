@@ -14,16 +14,45 @@ function ShippingMethodList({
   onSelect,
 }: ShippingMethodsProps) {
   return (
-    <ul>
-      {shippingMethods.map((method) => (
-        <li key={method.code} className='shipping-option'>
-          <Link to={`/shippingMethods/${method.code}`}>{method.name}</Link>
-          <button onClick={() => onSelect(method)}>
-            {selectedShipping?.code === method.code ? 'Selected' : 'Select'}
-          </button>
-        </li>
-      ))}
-    </ul>
+    <div className='shipping-page'>
+      <div className='shipping-header'>
+        <p className='shipping-kicker'>Checkout</p>
+        <h2>Shipping Methods</h2>
+        <p className='shipping-subtitle'>
+          Choose how quickly you want your order delivered.
+        </p>
+      </div>
+      <ul className='shipping-list'>
+        {shippingMethods.map((method) => {
+          const isSelected = selectedShipping?.code === method.code;
+
+          return (
+            <li
+              key={method.code}
+              className={`shipping-card${isSelected ? ' is-selected' : ''}`}
+            >
+              <div className='shipping-card-body'>
+                <span className='shipping-code'>{method.code}</span>
+                <h3>
+                  <Link to={`/shippingMethods/${method.code}`}>
+                    {method.name}
+                  </Link>
+                </h3>
+                <p>{method.description}</p>
+              </div>
+              <div className='shipping-card-footer'>
+                <span className='shipping-price'>
+                  ${method.price.toFixed(2)}
+                </span>
+                <button onClick={() => onSelect(method)}>
+                  {isSelected ? 'Selected' : 'Select'}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 

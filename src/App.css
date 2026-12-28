@@ -8,9 +8,8 @@
 }
 
 .App-header {
-  background-color: #222;
-  height: 70px;
-  padding: 20px;
+  background: #2b1a1d;
+  padding: 22px 28px 18px;
   color: white;
 }
 
@@ -37,5 +36,19 @@ nav li a {
 }
 
 .App-content {
-	overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px;
+}
+
+.App-main {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .App-content {
+    flex-direction: column;
+  }
 }
