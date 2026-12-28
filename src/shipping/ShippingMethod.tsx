@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { shippingMethods } from './shippingMethodData';
-import { ShippingMethod as ShippingMethodType } from './types';
+import { ShippingMethod as ShippingMethodType } from '../types';
 import './ShippingMethods.css';
 
 interface ShippingMethodProps {

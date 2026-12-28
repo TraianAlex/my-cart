@@ -1,4 +1,4 @@
-import { CartItem as CartItemType, Product } from './types';
+import { CartItem as CartItemType, Product } from '../types';
 
 interface CartItemProps {
   item: CartItemType;

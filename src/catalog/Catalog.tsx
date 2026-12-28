@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import './Catalog.css';
 import ProductList from './ProductList';
-import { Product } from './types';
+import { Product } from '../types';
 
 interface CatalogProps {
   addToCartHandler: (item: Product) => void;

@@ -1,4 +1,4 @@
-import { ShippingMethod } from './types';
+import { ShippingMethod } from '../types';
 
 export const shippingMethods: ShippingMethod[] = [
   {

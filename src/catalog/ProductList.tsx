@@ -1,6 +1,6 @@
 import './ProductList.css';
 import Product from './Product';
-import { Product as ProductType } from './types';
+import { Product as ProductType } from '../types';
 
 interface ProductListProps {
   items: ProductType[];

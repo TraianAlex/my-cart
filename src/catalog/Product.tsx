@@ -1,5 +1,5 @@
 import './Product.css';
-import { Product as ProductType } from './types';
+import { Product as ProductType } from '../types';
 
 interface ProductProps {
   item: ProductType;

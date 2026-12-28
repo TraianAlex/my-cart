@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Routes, Route, NavLink } from 'react-router';
 import './App.css';
-import Catalog from './Catalog';
-import Cart from './Cart';
-import ShippingMethods from './ShippingMethods';
-import { Product, ShippingMethod } from './types';
+import Catalog from '../catalog/Catalog';
+import Cart from '../cart/Cart';
+import ShippingMethods from '../shipping/ShippingMethods';
+import { Product, ShippingMethod } from '../types';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<Product[]>([]);
