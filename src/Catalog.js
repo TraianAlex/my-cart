@@ -1,39 +1,32 @@
-import { Component } from 'react';
+import { useEffect, useState } from 'react';
 import './Catalog.css';
 import ProductList from './ProductList';
 import Cart from './Cart';
 
-export default class Catalog extends Component {
-  constructor() {
-    super();
-    this.state = {
-      products: [],
-      cartItems: []
-    };
-    this.addToCart = this.addToCart.bind(this);
+export default function Catalog() {
+  const [products, setProducts] = useState([]);
+  const [cartItems, setCartItems] = useState([]);
 
-    fetch("products.json")
-      .then(response => response.json())
-      .then(json => { this.setState({ products: json }) })
-      .catch(error => console.log(error));
+  useEffect(() => {
+    fetch('products.json')
+      .then((response) => response.json())
+      .then((json) => {
+        setProducts(json);
+      })
+      .catch((error) => console.log(error));
+  }, []);
+
+  function addToCart(item) {
+    setCartItems((current) => [...current, item]);
   }
 
-  addToCart(item) {
-    this.setState({
-      cartItems: [...this.state.cartItems, item]
-    });
-  }
-
-  render() {
-    return <div>
-      <div className="catalog">
+  return (
+    <div>
+      <div className='catalog'>
         <h2>Wine Catalog</h2>
-        <ProductList
-          items={this.state.products}
-          addToCartHandler={this.addToCart}
-        />
+        <ProductList items={products} addToCartHandler={addToCart} />
       </div>
-      <Cart items={this.state.cartItems} />
-    </div>;
-  }
+      <Cart items={cartItems} />
+    </div>
+  );
 }
