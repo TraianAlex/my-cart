@@ -10,6 +10,7 @@ export default function Product({ item, addToCartHandler }: ProductProps) {
     <li>
       <h3>{item.name}</h3>
       <p>{item.description}</p>
+      <p>Price: {item.price}</p>
       <button onClick={() => addToCartHandler(item)}>Add to cart</button>
       <hr />
     </li>

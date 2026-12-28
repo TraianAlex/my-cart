@@ -1,3 +1,4 @@
+import './Cart.css';
 import CartItemList from './CartItemList';
 import { CartItem, Product } from './types';
 
@@ -16,13 +17,21 @@ function buildCartItems(items: Product[]): CartItem[] {
   return newCartItemList;
 }
 
-export default function Cart({ items = [] }: { items?: Product[] }) {
+interface CartProps {
+  items?: Product[];
+  onReset: () => void;
+}
+
+export default function Cart({ items = [], onReset }: CartProps) {
   const cartItems = buildCartItems(items);
 
   return (
     <div className='cart'>
       <h2>Cart</h2>
       <CartItemList items={cartItems} />
+      {cartItems.length > 0 && (
+        <button onClick={onReset}>Reset</button>
+      )}
     </div>
   );
 }
