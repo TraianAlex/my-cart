@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, NavLink } from 'react-router-dom';
 import './App.css';
 import Catalog from './Catalog';
 import Cart from './Cart';
@@ -39,14 +39,19 @@ export default function App() {
   return (
     <div className='App'>
       <header className='App-header'>
-        <h1 className='App-title'>The Cart App</h1>
-        <nav>
+        <div className='App-brand'>
+          <p className='App-kicker'>Wine shop</p>
+          <h1 className='App-title'>The Cart App</h1>
+        </div>
+        <nav aria-label='Main'>
           <ul>
             <li>
-              <Link to='/'>Catalog</Link>
+              <NavLink to='/' end>
+                Catalog
+              </NavLink>
             </li>
             <li>
-              <Link to='/shippingMethods'>Shipping Methods</Link>
+              <NavLink to='/shippingMethods'>Shipping Methods</NavLink>
             </li>
           </ul>
         </nav>
