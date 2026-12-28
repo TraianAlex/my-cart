@@ -46,8 +46,8 @@
 
 .cart-item-top,
 .cart-item-calc,
-.cart-grand,
-.cart-totals p {
+.cart-totals p,
+.cart-total {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -114,9 +114,17 @@
 }
 
 .cart-footer {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
   border-top: 1px solid #eadfd8;
   margin-top: 16px;
   padding-top: 14px;
+}
+
+.cart-summary {
+  flex: 1;
+  min-width: 0;
 }
 
 .cart-totals p {
@@ -124,12 +132,7 @@
   color: #6d5a5e;
 }
 
-.cart-grand {
-  margin-top: 4px;
-}
-
 .cart-total {
-  flex: 1;
   margin: 0;
   color: #2b1a1d;
   font-weight: 700;

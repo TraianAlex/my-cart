@@ -59,25 +59,25 @@ export default function Cart({
       )}
       {cartItems.length > 0 && (
         <div className='cart-footer'>
-          {shipping && (
-            <div className='cart-totals'>
-              <p>
-                <span>Total</span>
-                <span>${total.toFixed(2)}</span>
-              </p>
-              <p>
-                <span>Shipping</span>
-                <span>${shipping.price.toFixed(2)}</span>
-              </p>
-            </div>
-          )}
-          <div className='cart-grand'>
+          <div className='cart-summary'>
+            {shipping && (
+              <div className='cart-totals'>
+                <p>
+                  <span>Total</span>
+                  <span>${total.toFixed(2)}</span>
+                </p>
+                <p>
+                  <span>Shipping</span>
+                  <span>${shipping.price.toFixed(2)}</span>
+                </p>
+              </div>
+            )}
             <p className='cart-total'>
               <span>Total</span>
               <span>${(shipping ? grandTotal : total).toFixed(2)}</span>
             </p>
-            <button onClick={onReset}>Reset</button>
           </div>
+          <button onClick={onReset}>Reset</button>
         </div>
       )}
     </aside>
