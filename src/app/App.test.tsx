@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
+import { it } from 'vitest';
 import App from './App';
 
 it('renders without crashing', async () => {
@@ -11,7 +12,7 @@ it('renders without crashing', async () => {
     root.render(
       <BrowserRouter>
         <App />
-      </BrowserRouter>
+      </BrowserRouter>,
     );
   });
 

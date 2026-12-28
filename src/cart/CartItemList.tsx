@@ -1,6 +1,6 @@
 import './CartItemList.css';
 import CartItem from './CartItem';
-import { CartItem as CartItemType, Product } from '../types';
+import type { CartItem as CartItemType, Product } from '../types';
 
 interface CartItemListProps {
   items: CartItemType[];

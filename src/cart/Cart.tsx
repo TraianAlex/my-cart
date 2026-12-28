@@ -1,6 +1,6 @@
 import './Cart.css';
 import CartItemList from './CartItemList';
-import { CartItem, Product, ShippingMethod } from '../types';
+import type { CartItem, Product, ShippingMethod } from '../types';
 
 function buildCartItems(items: Product[]): CartItem[] {
   const newCartItemList: CartItem[] = [];

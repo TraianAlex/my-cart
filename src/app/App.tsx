@@ -4,7 +4,7 @@ import './App.css';
 import Catalog from '../catalog/Catalog';
 import Cart from '../cart/Cart';
 import ShippingMethods from '../shipping/ShippingMethods';
-import { Product, ShippingMethod } from '../types';
+import type { Product, ShippingMethod } from '../types';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<Product[]>([]);
