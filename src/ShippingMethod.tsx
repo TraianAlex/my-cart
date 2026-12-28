@@ -1,13 +1,16 @@
 import { useParams } from 'react-router-dom';
+import { shippingMethods } from './shippingMethodData';
 import { ShippingMethod as ShippingMethodType } from './types';
 
-const shippingMethods: ShippingMethodType[] = [
-  { code: 'ECO', name: 'Economic delivery', description: 'You will receive the goods in 5-6 days', price: 3.0 },
-  { code: 'STD', name: 'Standard delivery', description: 'You will receive the goods in 3-4 days', price: 5.0 },
-  { code: 'EXP', name: 'Express delivery', description: 'You will receive the goods in 1 day', price: 8.0 }
-];
+interface ShippingMethodProps {
+  selectedShipping: ShippingMethodType | null;
+  onSelect: (method: ShippingMethodType) => void;
+}
 
-export default function ShippingMethod() {
+export default function ShippingMethod({
+  selectedShipping,
+  onSelect,
+}: ShippingMethodProps) {
   const { code } = useParams<{ code: string }>();
   const shippingMethod = shippingMethods.find((sm) => sm.code === code);
 
@@ -24,6 +27,9 @@ export default function ShippingMethod() {
       <h2>{shippingMethod.name}</h2>
       <p>{shippingMethod.description}</p>
       <p>Price: {shippingMethod.price}</p>
+      <button onClick={() => onSelect(shippingMethod)}>
+        {selectedShipping?.code === shippingMethod.code ? 'Selected' : 'Select'}
+      </button>
     </div>
   );
 }

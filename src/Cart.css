@@ -18,10 +18,14 @@
 .cart-footer {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   border-top: 1px solid #ccc;
   margin-top: 12px;
   padding: 10px 30px 0 0;
+}
+
+.cart-totals p {
+  margin: 4px 0;
 }
 
 .cart-total {

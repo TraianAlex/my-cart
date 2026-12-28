@@ -4,10 +4,12 @@ import './App.css';
 import Catalog from './Catalog';
 import Cart from './Cart';
 import ShippingMethods from './ShippingMethods';
-import { Product } from './types';
+import { Product, ShippingMethod } from './types';
 
 export default function App() {
   const [cartItems, setCartItems] = useState<Product[]>([]);
+  const [selectedShipping, setSelectedShipping] =
+    useState<ShippingMethod | null>(null);
 
   function addToCart(item: Product) {
     setCartItems((current) => [...current, item]);
@@ -27,6 +29,11 @@ export default function App() {
 
   function resetCart() {
     setCartItems([]);
+    setSelectedShipping(null);
+  }
+
+  function selectShipping(method: ShippingMethod) {
+    setSelectedShipping(method);
   }
 
   return (
@@ -47,9 +54,22 @@ export default function App() {
       <div className='App-content'>
         <Routes>
           <Route path='/' element={<Catalog addToCartHandler={addToCart} />} />
-          <Route path='/shippingMethods/*' element={<ShippingMethods />} />
+          <Route
+            path='/shippingMethods/*'
+            element={
+              <ShippingMethods
+                selectedShipping={selectedShipping}
+                onSelect={selectShipping}
+              />
+            }
+          />
         </Routes>
-        <Cart items={cartItems} onReset={resetCart} onRemove={removeFromCart} />
+        <Cart
+          items={cartItems}
+          shipping={selectedShipping}
+          onReset={resetCart}
+          onRemove={removeFromCart}
+        />
       </div>
     </div>
   );

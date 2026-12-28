@@ -1,6 +1,6 @@
 import './Cart.css';
 import CartItemList from './CartItemList';
-import { CartItem, Product } from './types';
+import { CartItem, Product, ShippingMethod } from './types';
 
 function buildCartItems(items: Product[]): CartItem[] {
   const newCartItemList: CartItem[] = [];
@@ -19,16 +19,24 @@ function buildCartItems(items: Product[]): CartItem[] {
 
 interface CartProps {
   items?: Product[];
+  shipping: ShippingMethod | null;
   onReset: () => void;
   onRemove: (item: Product) => void;
 }
 
-export default function Cart({ items = [], onReset, onRemove }: CartProps) {
+export default function Cart({
+  items = [],
+  shipping,
+  onReset,
+  onRemove,
+}: CartProps) {
   const cartItems = buildCartItems(items);
   const total = cartItems.reduce(
     (sum, item) => sum + item.quantity * item.price,
-    0
+    0,
   );
+  const shippingPrice = shipping?.price ?? 0;
+  const grandTotal = total + shippingPrice;
 
   return (
     <div className='cart'>
@@ -36,7 +44,17 @@ export default function Cart({ items = [], onReset, onRemove }: CartProps) {
       <CartItemList items={cartItems} onRemove={onRemove} />
       {cartItems.length > 0 && (
         <div className='cart-footer'>
-          <p className='cart-total'>Total: {total}</p>
+          <div className='cart-totals'>
+            <p className={shipping ? undefined : 'cart-total'}>
+              Total: {total}
+            </p>
+            {shipping && (
+              <>
+                <p>Shipping: {shipping.price}</p>
+                <p className='cart-total'>Total: {grandTotal}</p>
+              </>
+            )}
+          </div>
           <button onClick={onReset}>Reset</button>
         </div>
       )}

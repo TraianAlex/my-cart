@@ -1,30 +1,56 @@
-import { Component } from 'react';
-import ShippingMethod from './ShippingMethod';
 import { Routes, Route, Link } from 'react-router-dom';
+import ShippingMethod from './ShippingMethod';
+import { shippingMethods } from './shippingMethodData';
+import { ShippingMethod as ShippingMethodType } from './types';
+import './ShippingMethods.css';
 
-function ShippingMethodList() {
+interface ShippingMethodsProps {
+  selectedShipping: ShippingMethodType | null;
+  onSelect: (method: ShippingMethodType) => void;
+}
+
+function ShippingMethodList({
+  selectedShipping,
+  onSelect,
+}: ShippingMethodsProps) {
   return (
     <ul>
-      <li>
-        <Link to='/shippingMethods/ECO'>Economic delivery</Link>
-      </li>
-      <li>
-        <Link to='/shippingMethods/STD'>Standard delivery</Link>
-      </li>
-      <li>
-        <Link to='/shippingMethods/EXP'>Express delivery</Link>
-      </li>
+      {shippingMethods.map((method) => (
+        <li key={method.code} className='shipping-option'>
+          <Link to={`/shippingMethods/${method.code}`}>{method.name}</Link>
+          <button onClick={() => onSelect(method)}>
+            {selectedShipping?.code === method.code ? 'Selected' : 'Select'}
+          </button>
+        </li>
+      ))}
     </ul>
   );
 }
 
-export default class ShippingMethods extends Component {
-  render() {
-    return (
-      <Routes>
-        <Route index element={<ShippingMethodList />} />
-        <Route path=':code' element={<ShippingMethod />} />
-      </Routes>
-    );
-  }
+export default function ShippingMethods({
+  selectedShipping,
+  onSelect,
+}: ShippingMethodsProps) {
+  return (
+    <Routes>
+      <Route
+        index
+        element={
+          <ShippingMethodList
+            selectedShipping={selectedShipping}
+            onSelect={onSelect}
+          />
+        }
+      />
+      <Route
+        path=':code'
+        element={
+          <ShippingMethod
+            selectedShipping={selectedShipping}
+            onSelect={onSelect}
+          />
+        }
+      />
+    </Routes>
+  );
 }
