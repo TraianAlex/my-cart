@@ -11,11 +11,13 @@ export default function CartItem({ item, onRemove }: CartItemProps) {
   return (
     <li className='cart-item'>
       <h3>{item.name}</h3>
-      <p>
-        {item.quantity} x {item.price}
-      </p>
+      <div className='cart-item-calc'>
+        <span>
+          {item.quantity} x {item.price}
+        </span>
+        <button onClick={() => onRemove(item)}>-</button>
+      </div>
       <p>Total: {total}</p>
-      <button onClick={() => onRemove(item)}>-</button>
     </li>
   );
 }

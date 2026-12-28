@@ -3,6 +3,28 @@
   float: right;
 }
 
-.cart button {
-  margin-top: 10px;
+.cart-item-calc {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-item-calc button,
+.cart-footer button {
+  margin-top: 0;
+}
+
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ccc;
+  margin-top: 12px;
+  padding: 10px 30px 0 0;
+}
+
+.cart-total {
+  margin: 0;
+  font-weight: bold;
 }

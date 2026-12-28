@@ -25,12 +25,21 @@ interface CartProps {
 
 export default function Cart({ items = [], onReset, onRemove }: CartProps) {
   const cartItems = buildCartItems(items);
+  const total = cartItems.reduce(
+    (sum, item) => sum + item.quantity * item.price,
+    0
+  );
 
   return (
     <div className='cart'>
       <h2>Cart</h2>
       <CartItemList items={cartItems} onRemove={onRemove} />
-      {cartItems.length > 0 && <button onClick={onReset}>Reset</button>}
+      {cartItems.length > 0 && (
+        <div className='cart-footer'>
+          <p className='cart-total'>Total: {total}</p>
+          <button onClick={onReset}>Reset</button>
+        </div>
+      )}
     </div>
   );
 }
