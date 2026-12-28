@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router';
 import ShippingMethod from './ShippingMethod';
 import { shippingMethods } from './shippingMethodData';
 import { ShippingMethod as ShippingMethodType } from './types';
